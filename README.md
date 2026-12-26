@@ -39,7 +39,7 @@ ecommerce_business_intelligence/
 The raw CSV files (\~120 MB total) are excluded from this repository via `.gitignore` to keep the repository lightweight. To reproduce the analysis locally:
 
 1. Download the **Brazilian E-Commerce Public Dataset by Olist** from Kaggle: <https://www.kaggle.com/datasets/olistbr/brazilian-ecommerce>
-2. Unzip the archive and place all 9 CSV files into the `data/` directory at the root of the project:
+2. Create a `data/` directory at the root of the project (`mkdir -p data`), unzip the archive, and place all 9 CSV files inside it:
 
    ```text
    data/
@@ -138,7 +138,7 @@ In the raw `orders` table, all timestamp columns were loaded as strings (`str`/`
 | 15 | 1 |
 
 * **Loyalty Flag (`is_loyal`):** Defined loyal customers as buyers with **more than 2 delivered purchases** (`> 2`, i.e., 3+ orders). Added the binary `is_loyal` column (`1` = loyal, `0` = non-loyal) to the `customers` DataFrame by mapping each customer's distinct delivered order count back via `customer_unique_id`.
-* **Repeat Customer Rate:** Calculated the percentage of customers with more than one delivered order (`orders_per_person > 1`): **3.00%**.
+* * **Repeat Customer Rate:** Within the observed dataset period, approximately **3%** (**3.00%**) of customers with delivered orders made more than one purchase.
 
 ---
 
