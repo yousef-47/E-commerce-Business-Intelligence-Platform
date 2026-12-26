@@ -1,5 +1,6 @@
+# Virtual environment
 .venv/
-__pycache__/
-*.pyc
-.env
-.ipynb_checkpoints/
+
+# Raw datasets (~120 MB)
+data/*.csv
+!data/.gitkeep
